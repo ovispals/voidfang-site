@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050806">
+  <title>VOIDFANG — Whitelist</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#"><span class="mark">V</span> VOIDFANG</a>
+    <nav><a href="#home">Home</a><a href="#whitelist">Whitelist</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+    <a class="community" href="#community">Community ↗</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">NFT COLLECTION · WHITELIST OPEN</p>
+        <h1>ENTER THE<br><span>VOID.</span></h1>
+        <p class="intro">A new world is calling. Join the VOIDFANG whitelist and secure your place before the gates open.</p>
+        <div class="login-card">
+          <p class="card-label">CONNECT YOUR ACCOUNT</p>
+          <button class="login-btn x-btn" type="button" id="xLogin"><b>𝕏</b> Continue with X</button>
+          <button class="login-btn google-btn" type="button" id="googleLogin"><b class="google-g">G</b> Continue with Google</button>
+          <p class="login-status" id="loginStatus">Sign-in buttons are preview-only until OAuth is configured.</p>
+        </div>
+      </div>
+      <div class="art" aria-label="Stylized wolf artwork">
+        <div class="moon"></div><div class="wolf">狼</div>
+        <div class="art-caption">VOIDFANG / GENESIS<br>UNKNOWN ENTITY</div>
+      </div>
+    </section>
+
+    <section class="whitelist" id="whitelist">
+      <div class="section-title">
+        <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+        <h2>WHITELIST <span>APPLICATION</span></h2>
+        <p>Complete the form to apply for early access.</p>
+      </div>
+      <form id="applicationForm">
+        <label>Display name<input name="name" required placeholder="Your name"></label>
+        <label>X username<input name="xhandle" required placeholder="@yourusername"></label>
+        <label>Discord username<input name="discord" required placeholder="yourname"></label>
+        <label>Wallet address <small>Optional</small><input name="wallet" placeholder="Public wallet address"></label>
+        <label class="wide">Why do you want to join VOIDFANG?<textarea name="reason" rows="4" required placeholder="Tell us about yourself..."></textarea></label>
+        <label class="agree wide"><input type="checkbox" required> I agree that my information can be used to manage this whitelist application.</label>
+        <button class="submit wide" type="submit">SUBMIT APPLICATION ↗</button>
+        <p class="form-status wide" id="formStatus">Form preview: submissions are not saved yet.</p>
+      </form>
+    </section>
+
+    <section class="features" id="about">
+      <article><span>01</span><h3>EARLY ACCESS</h3><p>Get closer to the first VOIDFANG mint.</p></article>
+      <article><span>02</span><h3>EXCLUSIVE BENEFITS</h3><p>Special opportunities for early community members.</p></article>
+      <article><span>03</span><h3>THE COMMUNITY</h3><p>Build the VOIDFANG universe together.</p></article>
+    </section>
+
+    <section class="faq" id="faq">
+      <p class="eyebrow">NEED TO KNOW</p><h2>FAQ<span>.</span></h2>
+      <details><summary>Is applying free?</summary><p>Yes. Applying for the whitelist is free.</p></details>
+      <details><summary>Do I need a wallet?</summary><p>A wallet address is optional for this application.</p></details>
+      <details><summary>When will results be announced?</summary><p>Updates will be shared through official VOIDFANG channels.</p></details>
+    </section>
+  </main>
+  <footer><a class="logo" href="#"><span class="mark">V</span> VOIDFANG</a><span>DREAM · MINT · OWN</span><span>© VOIDFANG</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
