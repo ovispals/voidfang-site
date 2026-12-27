@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -41,13 +42,14 @@
       </div>
       <form id="applicationForm">
         <label>Display name<input name="name" required placeholder="Your name"></label>
-        <label>X username<input name="xhandle" required placeholder="@yourusername"></label>
-        <label>Discord username<input name="discord" required placeholder="yourname"></label>
-        <label>Wallet address <small>Optional</small><input name="wallet" placeholder="Public wallet address"></label>
-        <label class="wide">Why do you want to join VOIDFANG?<textarea name="reason" rows="4" required placeholder="Tell us about yourself..."></textarea></label>
+        <label>Email<input type="email" name="email" required placeholder="Your email"></label>
+        <label>X username<input name="twitter_username" required placeholder="@yourusername"></label>
+        <label>Discord username<input name="discord_username" required placeholder="yourname"></label>
+        <label class="wide">Wallet address <small>Optional</small><input name="wallet_address" placeholder="Public wallet address"></label>
+        <label class="wide">Why do you want to join VOIDFANG?<textarea name="reason" rows="4" placeholder="Tell us about yourself..."></textarea></label>
         <label class="agree wide"><input type="checkbox" required> I agree that my information can be used to manage this whitelist application.</label>
         <button class="submit wide" type="submit">SUBMIT APPLICATION ↗</button>
-        <p class="form-status wide" id="formStatus">Form preview: submissions are not saved yet.</p>
+        <p class="form-status wide" id="formStatus">Complete the form to apply.</p>
       </form>
     </section>
 
