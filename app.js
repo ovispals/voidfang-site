@@ -29,7 +29,7 @@ document.getElementById('applicationForm').addEventListener('submit', async (eve
   if (submitButton) submitButton.disabled = true;
 
   try {
-    const response = await fetch('https://voidfang-api.YOUR-SUBDOMAIN.workers.dev/api/whitelist', {
+    const response = await fetch('https://voidfang-api.ovispals34.workers.dev/api/whitelist', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
