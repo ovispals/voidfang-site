@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOIDFANG | Whitelist</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #070707;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+nav {
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #222;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+nav a {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.container {
+  width: 90%;
+  max-width: 680px;
+  margin: 75px auto;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.heading .tag {
+  color: #e52b3b;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.heading h1 {
+  font-size: 42px;
+  margin: 15px 0;
+}
+
+.heading p {
+  color: #888;
+  line-height: 1.7;
+}
+
+.field {
+  margin-bottom: 25px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.field input {
+  width: 100%;
+  padding: 17px;
+  background: #111;
+  border: 1px solid #333;
+  color: white;
+  outline: none;
+}
+
+.field input:focus {
+  border-color: #e52b3b;
+}
+
+.task {
+  background: #111;
+  border: 1px solid #292929;
+  border-left: 3px solid #d52336;
+  padding: 23px;
+  margin-bottom: 17px;
+}
+
+.task h3 {
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+.task a {
+  color: #ff5968;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.task label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 18px;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.task input {
+  accent-color: #e52b3b;
+  width: 17px;
+  height: 17px;
+}
+
+.submit {
+  width: 100%;
+  padding: 18px;
+  background: #c91e30;
+  color: white;
+  border: none;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: #ed3448;
+}
+
+#formStatus {
+  color: #ff5968;
+  text-align: center;
+  margin-top: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #555;
+  border-top: 1px solid #222;
+}
+
+@media(max-width: 500px) {
+  .heading h1 {
+    font-size: 32px;
+  }
+
+  .container {
+    margin: 50px auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">VOIDFANG</div>
+  <a href="index.html">← BACK TO HOME</a>
+</nav>
+
+<main class="container">
+
+  <div class="heading">
+    <div class="tag">VOIDFANG NFT COLLECTION</div>
+    <h1>WHITELIST APPLICATION</h1>
+    <p>Complete all tasks and submit your application.</p>
+  </div>
+
+  <form id="wlForm">
+
+    <div class="field">
+      <label>X Username</label>
+      <input type="text" placeholder="@username" required>
+    </div>
+
+    <div class="task">
+      <h3>01. Follow VOIDFANG on X</h3>
+      <a href="#" target="_blank">Follow Link — Coming Soon</a>
+      <label>
+        <input type="checkbox" required>
+        I completed this task
+      </label>
+    </div>
+
+    <div class="task">
+      <h3>02. Like the X Post</h3>
+      <a href="#" target="_blank">Like Link — Coming Soon</a>
+      <label>
+        <input type="checkbox" required>
+        I completed this task
+      </label>
+    </div>
+
+    <div class="task">
+      <h3>03. Comment on the X Post</h3>
+      <a href="#" target="_blank">Comment Link — Coming Soon</a>
+      <label>
+        <input type="checkbox" required>
+        I completed this task
+      </label>
+    </div>
+
+    <div class="task">
+      <h3>04. Repost the X Post</h3>
+      <a href="#" target="_blank">Repost Link — Coming Soon</a>
+      <label>
+        <input type="checkbox" required>
+        I completed this task
+      </label>
+    </div>
+
+    <div class="field">
+      <label>Wallet Address</label>
+      <input type="text" placeholder="Enter wallet address" required>
+    </div>
+
+    <button class="submit" type="submit">
+      SUBMIT APPLICATION
+    </button>
+
+    <p id="formStatus"></p>
+
+  </form>
+
+</main>
+
+<footer>
+  © 2026 VOIDFANG. All Rights Reserved.
+</footer>
+
+<script>
+document.getElementById("wlForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  document.getElementById("formStatus").textContent =
+    "Form connection will be activated in the next setup step.";
+});
+</script>
+
+</body>
+</html>
