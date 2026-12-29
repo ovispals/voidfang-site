@@ -13,13 +13,17 @@
   box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: Arial, sans-serif;
   background: #080808;
   color: white;
 }
+
+/* NAVIGATION */
 
 nav {
   position: absolute;
@@ -52,6 +56,12 @@ nav {
   font-weight: bold;
 }
 
+.nav-links a:hover {
+  color: #ff4054;
+}
+
+/* HERO SECTION */
+
 .hero {
   min-height: 100vh;
   position: relative;
@@ -59,8 +69,13 @@ nav {
   display: flex;
   align-items: center;
   padding: 120px 8% 70px;
+
   background:
-    linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.25)),
+    linear-gradient(
+      90deg,
+      rgba(0,0,0,.85),
+      rgba(0,0,0,.25)
+    ),
     url("sakura-bg.png") center/cover no-repeat;
 }
 
@@ -70,6 +85,13 @@ nav {
   max-width: 550px;
 }
 
+.open-label {
+  color: #ff4352;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
 .hero h1 {
   font-size: clamp(42px, 6vw, 76px);
   font-weight: 900;
@@ -77,13 +99,8 @@ nav {
   margin-bottom: 22px;
 }
 
-.hero h1 span { color: #e52b3b; }
-
-.open-label {
-  color: #ff4352;
-  font-weight: 900;
-  letter-spacing: 3px;
-  margin-bottom: 20px;
+.hero h1 span {
+  color: #e52b3b;
 }
 
 .hero p {
@@ -108,17 +125,23 @@ nav {
   transform: translateY(-3px);
 }
 
+/* WOLF ART */
+
 .wolf {
   position: absolute;
-  right: 4%;
+  right: 1%;
   bottom: 0;
   width: min(58%, 780px);
-  max-height: 88%;
+  max-height: 92%;
   object-fit: contain;
   object-position: bottom;
   z-index: 2;
-  filter: drop-shadow(0 0 35px rgba(190,0,25,.3));
+  filter: drop-shadow(
+    0 0 35px rgba(190,0,25,.3)
+  );
 }
+
+/* SAKURA WIND ANIMATION */
 
 .petals {
   position: absolute;
@@ -130,45 +153,49 @@ nav {
 
 .petal {
   position: absolute;
-  top: -40px;
-  width: 42px;
-  height: 42px;
-  background:
-    radial-gradient(ellipse 27% 39% at 50% 18%, #e99ab5 90%, transparent 100%),
-    radial-gradient(ellipse 27% 39% at 82% 42%, #e99ab5 90%, transparent 100%),
-    radial-gradient(ellipse 27% 39% at 68% 82%, #e99ab5 90%, transparent 100%),
-    radial-gradient(ellipse 27% 39% at 32% 82%, #e99ab5 90%, transparent 100%),
-    radial-gradient(ellipse 27% 39% at 18% 42%, #e99ab5 90%, transparent 100%);
-  filter: drop-shadow(0 0 3px rgba(255, 150, 190, .3));
+  top: -50px;
+  width: 34px;
+  height: 34px;
   opacity: .85;
   animation: fall linear infinite;
+  filter: drop-shadow(
+    0 0 5px rgba(255,150,190,.3)
+  );
+}
+
+.petal svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
 @keyframes fall {
   0% {
-    transform: translate3d(-20px, -30px, 0) rotate(0deg);
+    transform: translate3d(-30px,-50px,0) rotate(0deg);
   }
 
   20% {
-    transform: translate3d(100px, 15vh, 0) rotate(100deg);
+    transform: translate3d(100px,15vh,0) rotate(100deg);
   }
 
   40% {
-    transform: translate3d(220px, 30vh, 0) rotate(200deg);
+    transform: translate3d(220px,30vh,0) rotate(200deg);
   }
 
   60% {
-    transform: translate3d(100px, 55vh, 0) rotate(300deg);
+    transform: translate3d(100px,55vh,0) rotate(300deg);
   }
 
   80% {
-    transform: translate3d(-80px, 80vh, 0) rotate(420deg);
+    transform: translate3d(-80px,80vh,0) rotate(420deg);
   }
 
   100% {
-    transform: translate3d(80px, 110vh, 0) rotate(540deg);
+    transform: translate3d(80px,110vh,0) rotate(540deg);
   }
 }
+
+/* ABOUT */
 
 .about {
   padding: 100px 8%;
@@ -188,6 +215,8 @@ nav {
   line-height: 1.9;
   color: #aaa;
 }
+
+/* WHITELIST PAGE */
 
 .whitelist {
   min-height: 100vh;
@@ -214,12 +243,20 @@ nav {
   margin-bottom: 40px;
 }
 
+/* TASK CARDS */
+
 .task {
   background: #111;
   border: 1px solid #292929;
   border-left: 3px solid #d52336;
   padding: 22px;
   margin-bottom: 16px;
+  transition: .3s;
+}
+
+.task:hover {
+  border-color: #e52b3b;
+  transform: translateY(-2px);
 }
 
 .task h3 {
@@ -247,6 +284,8 @@ nav {
   width: 17px;
   height: 17px;
 }
+
+/* FORM FIELDS */
 
 .field {
   margin-bottom: 20px;
@@ -282,6 +321,12 @@ nav {
   cursor: pointer;
 }
 
+.submit-btn:hover {
+  background: #f13b4d;
+}
+
+/* FOOTER */
+
 footer {
   text-align: center;
   padding: 30px;
@@ -289,28 +334,52 @@ footer {
   background: #050505;
 }
 
+/* MOBILE */
+
 @media(max-width: 700px) {
-  nav { padding: 20px 5%; }
-  .logo { font-size: 21px; }
-  .nav-links { gap: 13px; }
-  .nav-links a { font-size: 12px; }
+
+  nav {
+    padding: 20px 5%;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .nav-links {
+    gap: 13px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
   .hero {
     align-items: flex-start;
     padding: 150px 7% 400px;
   }
+
   .wolf {
-    width: 90%;
-    right: 0;
+    width: 95%;
+    right: -5%;
     max-height: 48%;
   }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
 }
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav>
   <div class="logo">VOIDFANG</div>
+
   <div class="nav-links">
     <a href="#home">HOME</a>
     <a href="#whitelist">WHITELIST</a>
@@ -318,100 +387,223 @@ footer {
   </div>
 </nav>
 
+<!-- MAIN HERO -->
+
 <section class="hero" id="home">
+
   <div class="petals" id="petals"></div>
 
   <div class="hero-content">
-    <div class="open-label">WHITELIST NOW OPEN</div>
-    <h1>ENTER THE<br><span>VOIDFANG</span><br>WORLD</h1>
+
+    <div class="open-label">
+      WHITELIST NOW OPEN
+    </div>
+
+    <h1>
+      ENTER THE<br>
+      <span>VOIDFANG</span><br>
+      WORLD
+    </h1>
+
     <p>
       Enter a world shaped by the spirit of the wolf.
       Join the VOIDFANG community and become part
       of our NFT journey.
     </p>
-    <a href="#whitelist" class="join-btn">JOIN WHITELIST</a>
+
+    <a href="#whitelist" class="join-btn">
+      JOIN WHITELIST
+    </a>
+
   </div>
 
-  <img class="wolf" src="wolf.png" alt="VOIDFANG Wolf Artwork">
+  <img
+    class="wolf"
+    src="wolf.png"
+    alt="VOIDFANG Wolf Artwork"
+  >
+
 </section>
 
+<!-- ABOUT -->
+
 <section class="about" id="about">
+
   <h2>ABOUT VOIDFANG</h2>
+
   <p>
     VOIDFANG is an NFT project inspired by the spirit
     of the wolf, Japanese aesthetics, and the strength
     of individuality. Join us and be part of the journey.
   </p>
+
 </section>
 
+<!-- WHITELIST TASKS -->
+
 <section class="whitelist" id="whitelist">
+
   <div class="form-container">
+
     <h2>WHITELIST TASKS</h2>
-    <p class="subtitle">Complete the tasks to join VOIDFANG.</p>
+
+    <p class="subtitle">
+      Complete the tasks to join VOIDFANG.
+    </p>
 
     <form id="wlForm">
 
       <div class="field">
         <label>X Username</label>
-        <input type="text" placeholder="@username" required>
+        <input
+          type="text"
+          placeholder="@username"
+          required
+        >
       </div>
 
       <div class="task">
         <h3>01. Follow VOIDFANG on X</h3>
-        <a href="#" target="_blank">Follow Link — Coming Soon</a>
-        <label><input type="checkbox" required> I completed this task</label>
+
+        <a href="#" target="_blank">
+          Follow Link — Coming Soon
+        </a>
+
+        <label>
+          <input type="checkbox" required>
+          I completed this task
+        </label>
       </div>
 
       <div class="task">
         <h3>02. Like the X Post</h3>
-        <a href="#" target="_blank">Like Link — Coming Soon</a>
-        <label><input type="checkbox" required> I completed this task</label>
+
+        <a href="#" target="_blank">
+          Like Link — Coming Soon
+        </a>
+
+        <label>
+          <input type="checkbox" required>
+          I completed this task
+        </label>
       </div>
 
       <div class="task">
         <h3>03. Comment on the X Post</h3>
-        <a href="#" target="_blank">Comment Link — Coming Soon</a>
-        <label><input type="checkbox" required> I completed this task</label>
+
+        <a href="#" target="_blank">
+          Comment Link — Coming Soon
+        </a>
+
+        <label>
+          <input type="checkbox" required>
+          I completed this task
+        </label>
       </div>
 
       <div class="task">
         <h3>04. Repost the X Post</h3>
-        <a href="#" target="_blank">Repost Link — Coming Soon</a>
-        <label><input type="checkbox" required> I completed this task</label>
+
+        <a href="#" target="_blank">
+          Repost Link — Coming Soon
+        </a>
+
+        <label>
+          <input type="checkbox" required>
+          I completed this task
+        </label>
       </div>
 
       <div class="field">
         <label>Wallet Address</label>
-        <input type="text" placeholder="Enter your wallet address" required>
+
+        <input
+          type="text"
+          placeholder="Enter your wallet address"
+          required
+        >
       </div>
 
-      <button class="submit-btn" type="submit">SUBMIT APPLICATION</button>
-      <p id="formStatus" style="margin-top:15px;text-align:center;color:#ff5968;"></p>
+      <button class="submit-btn" type="submit">
+        SUBMIT APPLICATION
+      </button>
+
+      <p
+        id="formStatus"
+        style="margin-top:15px;text-align:center;color:#ff5968;"
+      ></p>
 
     </form>
+
   </div>
+
 </section>
 
-<footer>© 2026 VOIDFANG. All Rights Reserved.</footer>
+<footer>
+  © 2026 VOIDFANG. All Rights Reserved.
+</footer>
+
+<!-- ANIMATION AND FORM -->
 
 <script>
+
 const petals = document.getElementById("petals");
 
 for (let i = 0; i < 28; i++) {
+
   const petal = document.createElement("span");
+
   petal.className = "petal";
+
+  petal.innerHTML = `
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="#ee9cba">
+        <ellipse cx="50" cy="27" rx="17" ry="29"/>
+        <ellipse cx="50" cy="27" rx="17" ry="29"
+          transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="27" rx="17" ry="29"
+          transform="rotate(144 50 50)"/>
+        <ellipse cx="50" cy="27" rx="17" ry="29"
+          transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="27" rx="17" ry="29"
+          transform="rotate(288 50 50)"/>
+        <circle cx="50" cy="50" r="9" fill="#f8c3d5"/>
+      </g>
+    </svg>
+  `;
+
   petal.style.left = Math.random() * 100 + "%";
-  petal.style.animationDuration = (7 + Math.random() * 10) + "s";
-  petal.style.animationDelay = (Math.random() * 10) + "s";
-  petal.style.opacity = (0.3 + Math.random() * 0.6);
+
+  petal.style.animationDuration =
+    (4 + Math.random() * 5) + "s";
+
+  petal.style.animationDelay =
+    (Math.random() * 10) + "s";
+
+  petal.style.opacity =
+    (0.4 + Math.random() * 0.5);
+
+  const size = 20 + Math.random() * 25;
+
+  petal.style.width = size + "px";
+  petal.style.height = size + "px";
+
   petals.appendChild(petal);
+
 }
 
-document.getElementById("wlForm").addEventListener("submit", function(e) {
+/* FORM STATUS */
+
+document.getElementById("wlForm")
+.addEventListener("submit", function(e) {
+
   e.preventDefault();
+
   document.getElementById("formStatus").textContent =
     "Form connection will be activated in the next setup step.";
+
 });
+
 </script>
 
 </body>
