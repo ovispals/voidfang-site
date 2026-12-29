@@ -130,12 +130,17 @@ nav {
 
 .petal {
   position: absolute;
-  top: -30px;
-  width: 13px;
-  height: 18px;
-  background: #ffb6d0;
-  border-radius: 80% 10% 80% 10%;
-  opacity: .8;
+  top: -40px;
+  width: 42px;
+  height: 42px;
+  background:
+    radial-gradient(ellipse 27% 39% at 50% 18%, #e99ab5 90%, transparent 100%),
+    radial-gradient(ellipse 27% 39% at 82% 42%, #e99ab5 90%, transparent 100%),
+    radial-gradient(ellipse 27% 39% at 68% 82%, #e99ab5 90%, transparent 100%),
+    radial-gradient(ellipse 27% 39% at 32% 82%, #e99ab5 90%, transparent 100%),
+    radial-gradient(ellipse 27% 39% at 18% 42%, #e99ab5 90%, transparent 100%);
+  filter: drop-shadow(0 0 3px rgba(255, 150, 190, .3));
+  opacity: .85;
   animation: fall linear infinite;
 }
 
