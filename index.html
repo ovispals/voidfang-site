@@ -112,7 +112,7 @@ nav {
   position: absolute;
   right: 4%;
   bottom: 0;
-  width: min(48%, 650px);
+  width: min(58%, 780px);
   max-height: 88%;
   object-fit: contain;
   object-position: bottom;
@@ -141,10 +141,27 @@ nav {
 
 @keyframes fall {
   0% {
-    transform: translate3d(0,-30px,0) rotate(0deg);
+    transform: translate3d(-20px, -30px, 0) rotate(0deg);
   }
+
+  20% {
+    transform: translate3d(100px, 15vh, 0) rotate(100deg);
+  }
+
+  40% {
+    transform: translate3d(220px, 30vh, 0) rotate(200deg);
+  }
+
+  60% {
+    transform: translate3d(100px, 55vh, 0) rotate(300deg);
+  }
+
+  80% {
+    transform: translate3d(-80px, 80vh, 0) rotate(420deg);
+  }
+
   100% {
-    transform: translate3d(120px,110vh,0) rotate(700deg);
+    transform: translate3d(80px, 110vh, 0) rotate(540deg);
   }
 }
 
