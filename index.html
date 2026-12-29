@@ -1,72 +1,396 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050806">
-  <title>VOIDFANG — Whitelist</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOIDFANG | NFT Collection</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080808;
+  color: white;
+}
+
+nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 25px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.logo {
+  color: white;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.hero {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 120px 8% 70px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.25)),
+    url("sakura-bg.png") center/cover no-repeat;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 550px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 22px;
+}
+
+.hero h1 span { color: #e52b3b; }
+
+.open-label {
+  color: #ff4352;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: #e0d9d9;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.join-btn {
+  display: inline-block;
+  padding: 16px 32px;
+  background: #c91e30;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.join-btn:hover {
+  background: #f13b4d;
+  transform: translateY(-3px);
+}
+
+.wolf {
+  position: absolute;
+  right: 4%;
+  bottom: 0;
+  width: min(48%, 650px);
+  max-height: 88%;
+  object-fit: contain;
+  object-position: bottom;
+  z-index: 2;
+  filter: drop-shadow(0 0 35px rgba(190,0,25,.3));
+}
+
+.petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  width: 13px;
+  height: 18px;
+  background: #ffb6d0;
+  border-radius: 80% 10% 80% 10%;
+  opacity: .8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translate3d(0,-30px,0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(120px,110vh,0) rotate(700deg);
+  }
+}
+
+.about {
+  padding: 100px 8%;
+  text-align: center;
+  background: #0b0b0b;
+}
+
+.about h2 {
+  font-size: 38px;
+  margin-bottom: 20px;
+  color: #e52b3b;
+}
+
+.about p {
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.9;
+  color: #aaa;
+}
+
+.whitelist {
+  min-height: 100vh;
+  padding: 110px 20px;
+  background: #050505;
+  scroll-margin-top: 20px;
+}
+
+.form-container {
+  max-width: 650px;
+  margin: auto;
+}
+
+.form-container h2 {
+  text-align: center;
+  font-size: 38px;
+  color: #e52b3b;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #999;
+  margin-bottom: 40px;
+}
+
+.task {
+  background: #111;
+  border: 1px solid #292929;
+  border-left: 3px solid #d52336;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.task h3 {
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+.task a {
+  color: #ff5968;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.task label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  color: #bbb;
+  font-size: 14px;
+}
+
+.task input[type="checkbox"] {
+  accent-color: #e52b3b;
+  width: 17px;
+  height: 17px;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.field input {
+  width: 100%;
+  padding: 16px;
+  background: #111;
+  border: 1px solid #333;
+  color: white;
+  outline: none;
+}
+
+.field input:focus {
+  border-color: #e52b3b;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  background: #c91e30;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #666;
+  background: #050505;
+}
+
+@media(max-width: 700px) {
+  nav { padding: 20px 5%; }
+  .logo { font-size: 21px; }
+  .nav-links { gap: 13px; }
+  .nav-links a { font-size: 12px; }
+  .hero {
+    align-items: flex-start;
+    padding: 150px 7% 400px;
+  }
+  .wolf {
+    width: 90%;
+    right: 0;
+    max-height: 48%;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header class="header">
-    <a class="logo" href="#"><span class="mark">V</span> VOIDFANG</a>
-    <nav><a href="#home">Home</a><a href="#whitelist">Whitelist</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
-    <a class="community" href="#community">Community ↗</a>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow">NFT COLLECTION · WHITELIST OPEN</p>
-        <h1>ENTER THE<br><span>VOID.</span></h1>
-        <p class="intro">A new world is calling. Join the VOIDFANG whitelist and secure your place before the gates open.</p>
-        <div class="login-card">
-          <p class="card-label">CONNECT YOUR ACCOUNT</p>
-          <button class="login-btn x-btn" type="button" id="xLogin"><b>𝕏</b> Continue with X</button>
-          <button class="login-btn google-btn" type="button" id="googleLogin"><b class="google-g">G</b> Continue with Google</button>
-          <p class="login-status" id="loginStatus">Sign-in buttons are preview-only until OAuth is configured.</p>
-        </div>
+<nav>
+  <div class="logo">VOIDFANG</div>
+  <div class="nav-links">
+    <a href="#home">HOME</a>
+    <a href="#whitelist">WHITELIST</a>
+    <a href="#about">ABOUT</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="petals" id="petals"></div>
+
+  <div class="hero-content">
+    <div class="open-label">WHITELIST NOW OPEN</div>
+    <h1>ENTER THE<br><span>VOIDFANG</span><br>WORLD</h1>
+    <p>
+      Enter a world shaped by the spirit of the wolf.
+      Join the VOIDFANG community and become part
+      of our NFT journey.
+    </p>
+    <a href="#whitelist" class="join-btn">JOIN WHITELIST</a>
+  </div>
+
+  <img class="wolf" src="wolf.png" alt="VOIDFANG Wolf Artwork">
+</section>
+
+<section class="about" id="about">
+  <h2>ABOUT VOIDFANG</h2>
+  <p>
+    VOIDFANG is an NFT project inspired by the spirit
+    of the wolf, Japanese aesthetics, and the strength
+    of individuality. Join us and be part of the journey.
+  </p>
+</section>
+
+<section class="whitelist" id="whitelist">
+  <div class="form-container">
+    <h2>WHITELIST TASKS</h2>
+    <p class="subtitle">Complete the tasks to join VOIDFANG.</p>
+
+    <form id="wlForm">
+
+      <div class="field">
+        <label>X Username</label>
+        <input type="text" placeholder="@username" required>
       </div>
-      <div class="art" aria-label="Stylized wolf artwork">
-        <div class="moon"></div><div class="wolf">狼</div>
-        <div class="art-caption">VOIDFANG / GENESIS<br>UNKNOWN ENTITY</div>
+
+      <div class="task">
+        <h3>01. Follow VOIDFANG on X</h3>
+        <a href="#" target="_blank">Follow Link — Coming Soon</a>
+        <label><input type="checkbox" required> I completed this task</label>
       </div>
-    </section>
 
-    <section class="whitelist" id="whitelist">
-      <div class="section-title">
-        <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
-        <h2>WHITELIST <span>APPLICATION</span></h2>
-        <p>Complete the form to apply for early access.</p>
+      <div class="task">
+        <h3>02. Like the X Post</h3>
+        <a href="#" target="_blank">Like Link — Coming Soon</a>
+        <label><input type="checkbox" required> I completed this task</label>
       </div>
-      <form id="applicationForm">
-        <label>Display name<input name="name" required placeholder="Your name"></label>
-        <label>Email<input type="email" name="email" required placeholder="Your email"></label>
-        <label>X username<input name="twitter_username" required placeholder="@yourusername"></label>
-        <label>Discord username<input name="discord_username" required placeholder="yourname"></label>
-        <label class="wide">Wallet address <small>Optional</small><input name="wallet_address" placeholder="Public wallet address"></label>
-        <label class="wide">Why do you want to join VOIDFANG?<textarea name="reason" rows="4" placeholder="Tell us about yourself..."></textarea></label>
-        <label class="agree wide"><input type="checkbox" required> I agree that my information can be used to manage this whitelist application.</label>
-        <button class="submit wide" type="submit">SUBMIT APPLICATION ↗</button>
-        <p class="form-status wide" id="formStatus">Complete the form to apply.</p>
-      </form>
-    </section>
 
-    <section class="features" id="about">
-      <article><span>01</span><h3>EARLY ACCESS</h3><p>Get closer to the first VOIDFANG mint.</p></article>
-      <article><span>02</span><h3>EXCLUSIVE BENEFITS</h3><p>Special opportunities for early community members.</p></article>
-      <article><span>03</span><h3>THE COMMUNITY</h3><p>Build the VOIDFANG universe together.</p></article>
-    </section>
+      <div class="task">
+        <h3>03. Comment on the X Post</h3>
+        <a href="#" target="_blank">Comment Link — Coming Soon</a>
+        <label><input type="checkbox" required> I completed this task</label>
+      </div>
 
-    <section class="faq" id="faq">
-      <p class="eyebrow">NEED TO KNOW</p><h2>FAQ<span>.</span></h2>
-      <details><summary>Is applying free?</summary><p>Yes. Applying for the whitelist is free.</p></details>
-      <details><summary>Do I need a wallet?</summary><p>A wallet address is optional for this application.</p></details>
-      <details><summary>When will results be announced?</summary><p>Updates will be shared through official VOIDFANG channels.</p></details>
-    </section>
-  </main>
-  <footer><a class="logo" href="#"><span class="mark">V</span> VOIDFANG</a><span>DREAM · MINT · OWN</span><span>© VOIDFANG</span></footer>
-  <script src="app.js"></script>
+      <div class="task">
+        <h3>04. Repost the X Post</h3>
+        <a href="#" target="_blank">Repost Link — Coming Soon</a>
+        <label><input type="checkbox" required> I completed this task</label>
+      </div>
+
+      <div class="field">
+        <label>Wallet Address</label>
+        <input type="text" placeholder="Enter your wallet address" required>
+      </div>
+
+      <button class="submit-btn" type="submit">SUBMIT APPLICATION</button>
+      <p id="formStatus" style="margin-top:15px;text-align:center;color:#ff5968;"></p>
+
+    </form>
+  </div>
+</section>
+
+<footer>© 2026 VOIDFANG. All Rights Reserved.</footer>
+
+<script>
+const petals = document.getElementById("petals");
+
+for (let i = 0; i < 28; i++) {
+  const petal = document.createElement("span");
+  petal.className = "petal";
+  petal.style.left = Math.random() * 100 + "%";
+  petal.style.animationDuration = (7 + Math.random() * 10) + "s";
+  petal.style.animationDelay = (Math.random() * 10) + "s";
+  petal.style.opacity = (0.3 + Math.random() * 0.6);
+  petals.appendChild(petal);
+}
+
+document.getElementById("wlForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  document.getElementById("formStatus").textContent =
+    "Form connection will be activated in the next setup step.";
+});
+</script>
+
 </body>
 </html>
