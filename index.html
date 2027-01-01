@@ -4,9 +4,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VOIDFANG | NFT Collection</title>
+<title>VOIDFANG | The Wolf Pack</title>
+<meta name="description" content="Enter the VOIDFANG world. Join the pack and become part of the community.">
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --white: #ffffff;
+  --black: #111111;
+  --red: #d92336;
+  --gray: #777777;
+  --light: #f6f6f6;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -18,910 +29,851 @@ html {
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #080808;
-  color: white;
+  background: var(--white);
+  color: var(--black);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
 }
 
 /* NAVIGATION */
 
-nav {
-  position: absolute;
+header {
+  width: 100%;
+  height: 85px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,.95);
+  border-bottom: 1px solid #eeeeee;
+  position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  padding: 25px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  z-index: 10;
+  z-index: 1000;
+  backdrop-filter: blur(12px);
 }
 
 .logo {
-  color: white;
-  font-size: 27px;
+  font-size: 25px;
   font-weight: 900;
   letter-spacing: 3px;
+}
+
+.logo span {
+  color: var(--red);
 }
 
 .nav-links {
   display: flex;
-  gap: 32px;
+  align-items: center;
+  gap: 38px;
 }
 
 .nav-links a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: bold;
+  font-size: 13px;
+  font-weight: 700;
+  transition: color .3s ease;
 }
 
 .nav-links a:hover {
-  color: #ff4054;
+  color: var(--red);
 }
 
-/* HERO SECTION */
+.nav-social {
+  display: flex;
+  gap: 15px;
+}
+
+.icon-link {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dddddd;
+  border-radius: 50%;
+  transition: .35s ease;
+}
+
+.icon-link svg {
+  width: 17px;
+  height: 17px;
+  transition: transform .35s ease;
+}
+
+.icon-link:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+  transform: translateY(-4px);
+}
+
+.icon-link:hover svg {
+  transform: rotate(12deg) scale(1.1);
+}
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+/* HERO */
 
 .hero {
   min-height: 100vh;
-  position: relative;
-  overflow: hidden;
+  padding: 130px 8% 70px;
   display: flex;
   align-items: center;
-  padding: 120px 8% 70px;
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(0,0,0,.85),
-      rgba(0,0,0,.25)
-    ),
-    url("sakura-bg.png") center/cover no-repeat;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  background: white;
 }
 
 .hero-content {
+  width: 52%;
   position: relative;
-  z-index: 3;
-  max-width: 550px;
+  z-index: 2;
 }
 
-.open-label {
-  color: #ff4352;
-  font-weight: 900;
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 800;
   letter-spacing: 3px;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
+}
+
+.hero-label::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--red);
 }
 
 .hero h1 {
-  font-size: clamp(42px, 6vw, 76px);
+  font-size: clamp(55px, 7vw, 100px);
   font-weight: 900;
-  line-height: 1.05;
-  margin-bottom: 22px;
+  line-height: .95;
+  letter-spacing: -6px;
+  margin-bottom: 28px;
 }
 
 .hero h1 span {
-  color: #e52b3b;
+  color: var(--red);
+  display: block;
 }
 
 .hero p {
-  color: #e0d9d9;
-  line-height: 1.8;
-  margin-bottom: 30px;
+  color: var(--gray);
+  max-width: 480px;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 35px;
 }
 
 .join-btn {
-  display: inline-block;
-  padding: 16px 32px;
-  background: #c91e30;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 17px 27px;
+  background: var(--red);
   color: white;
-  text-decoration: none;
-  font-weight: bold;
+  font-size: 12px;
+  font-weight: 800;
   letter-spacing: 1px;
-  transition: .3s;
+  transition: .35s ease;
+}
+
+.join-btn svg {
+  width: 17px;
+  transition: transform .35s ease;
 }
 
 .join-btn:hover {
-  background: #f13b4d;
-  transform: translateY(-3px);
+  background: var(--black);
+  transform: translateY(-5px);
 }
 
-/* WOLF ART */
+.join-btn:hover svg {
+  transform: translateX(5px);
+}
+
+.hero-art {
+  width: 48%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.hero-art::before {
+  content: "";
+  width: 75%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f8e8ea;
+  position: absolute;
+  z-index: 0;
+}
 
 .wolf {
-  position: absolute;
-  right: 1%;
-  bottom: 0;
-  width: min(58%, 780px);
-  max-height: 92%;
-  object-fit: contain;
-  object-position: bottom;
-  z-index: 2;
-  filter: drop-shadow(
-    0 0 35px rgba(190,0,25,.3)
-  );
-}
-
-/* SAKURA WIND ANIMATION */
-
-.petals {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 4;
-}
-
-.petal {
-  position: absolute;
-  top: -50px;
-  width: 34px;
-  height: 34px;
-  opacity: .85;
-  animation: fall linear infinite;
-  filter: drop-shadow(
-    0 0 5px rgba(255,150,190,.3)
-  );
-}
-
-.petal svg {
   width: 100%;
-  height: 100%;
-  overflow: visible;
+  max-width: 570px;
+  position: relative;
+  z-index: 1;
+  object-fit: contain;
+  animation: wolfFloat 5s ease-in-out infinite;
 }
 
-@keyframes fall {
-  0% {
-    transform: translate3d(-30px,-50px,0) rotate(0deg);
-  }
+@keyframes wolfFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
 
-  20% {
-    transform: translate3d(100px,15vh,0) rotate(100deg);
-  }
+/* COMMON SECTION */
 
-  40% {
-    transform: translate3d(220px,30vh,0) rotate(200deg);
-  }
+section {
+  padding: 110px 8%;
+}
 
-  60% {
-    transform: translate3d(100px,55vh,0) rotate(300deg);
-  }
+.section-label {
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
 
-  80% {
-    transform: translate3d(-80px,80vh,0) rotate(420deg);
-  }
+.section-title {
+  font-size: clamp(35px, 5vw, 60px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin-bottom: 25px;
+}
 
-  100% {
-    transform: translate3d(80px,110vh,0) rotate(540deg);
-  }
+.section-title span {
+  color: var(--red);
 }
 
 /* ABOUT */
 
-
-/* PREMIUM ABOUT SECTION */
-
 .about {
-  padding: 110px 8%;
-  text-align: center;
-  background: #080808;
-  color: #fff;
+  background: var(--light);
 }
 
-.section-label {
-  color: #e52b3b;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 4px;
-  margin-bottom: 15px;
-}
-
-.about h2 {
-  font-size: clamp(28px, 4vw, 42px);
-  font-weight: 800;
-  letter-spacing: 2px;
-  margin-bottom: 45px;
-  color: #fff;
-}
-
-.project-overview {
-  max-width: 1100px;
-  margin: 0 auto 130px;
-}
-
-.stats-grid {
+.about-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.stat-card {
-  background: linear-gradient(145deg, #151515, #0d0d0d);
-  border: 1px solid #292929;
-  border-bottom: 3px solid #d52336;
-  padding: 35px 15px;
-  transition: .3s;
-}
-
-.stat-card:hover {
-  transform: translateY(-5px);
-  border-color: #e52b3b;
-}
-
-.stat-number {
-  display: block;
-  color: #e52b3b;
-  font-size: clamp(19px, 2.5vw, 28px);
-  font-weight: 800;
-  margin-bottom: 12px;
-}
-
-.stat-label {
-  color: #888;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-.about-content {
-  max-width: 850px;
-  margin: 0 auto 130px;
-}
-
-.about-content h2 {
-  margin-bottom: 20px;
-}
-
-.about-content h3 {
-  color: #e52b3b;
-  font-size: 16px;
-  letter-spacing: 2px;
-  margin-bottom: 30px;
-}
-
-.about-content p {
-  max-width: 760px;
-  margin: 0 auto 20px;
-  line-height: 2;
-  color: #aaa;
-  font-size: 15px;
-}
-
-.about-content .about-tagline {
-  margin-top: 40px;
-  color: #fff;
-  font-size: 17px;
-}
-
-.faq-section {
-  max-width: 850px;
-  margin: auto;
-  text-align: left;
-}
-
-.faq-section h2 {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.faq-item {
-  background: #111;
-  border: 1px solid #292929;
-  border-left: 3px solid #d52336;
-  margin-bottom: 15px;
-  transition: .3s;
-}
-
-.faq-item:hover {
-  border-color: #e52b3b;
-}
-
-.faq-item summary {
-  padding: 22px;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  list-style: none;
-  position: relative;
-  padding-right: 55px;
-}
-
-.faq-item summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq-item summary::after {
-  content: "+";
-  position: absolute;
-  right: 22px;
-  color: #e52b3b;
-  font-size: 24px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.faq-item[open] summary::after {
-  content: "−";
-}
-
-.faq-item p {
-  color: #999;
-  line-height: 1.8;
-  padding: 0 22px 22px;
-  font-size: 14px;
-}
-
-/* MOBILE RESPONSIVE */
-
-@media (max-width: 700px) {
-  .about {
-    padding: 80px 6%;
-  }
-  .hero {
-    min-height: 100svh;
-    padding: 110px 6% 50px;
-    align-items: flex-start;
-  }
-
-  .hero-content {
-    max-width: 100%;
-    z-index: 5;
-  }
-
-    .wolf {
-    width: 110%;
-    max-height: 65%;
-    right: -5%;
-    bottom: 35px;
-    opacity: 0.9;
-  }
-
-  .petal {
-    width: 22px;
-    height: 22px;
-  }
-    .open-label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 14px;
-  }
-
-  .hero h1 {
-    font-size: clamp(36px, 10vw, 48px);
-    line-height: 1.1;
-    margin-bottom: 16px;
-  }
-    .hero p {
-    font-size: 13px;
-    line-height: 1.7;
-    max-width: 90%;
-    margin-bottom: 20px;
-  }
-    .hero .join-btn {
-    padding: 13px 25px;
-    font-size: 12px;
-    letter-spacing: 1px;
-  }
-  .stats-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .project-overview,
-  .about-content {
-    margin-bottom: 90px;
-  }
-
-  .stat-card {
-    padding: 28px 15px;
-  }
-
-  .faq-item summary {
-    font-size: 13px;
-    padding: 20px 45px 20px 16px;
-  }
-
-  .faq-item summary::after {
-    right: 15px;
-  }
-}
-
-
-/* WHITELIST PAGE */
-
-.whitelist {
-  min-height: 100vh;
-  padding: 110px 20px;
-  background: #050505;
-  scroll-margin-top: 20px;
-}
-
-.form-container {
-  max-width: 650px;
-  margin: auto;
-}
-
-.form-container h2 {
-  text-align: center;
-  font-size: 38px;
-  color: #e52b3b;
-  margin-bottom: 12px;
-}
-
-.subtitle {
-  text-align: center;
-  color: #999;
-  margin-bottom: 40px;
-}
-
-/* TASK CARDS */
-
-.task {
-  background: #111;
-  border: 1px solid #292929;
-  border-left: 3px solid #d52336;
-  padding: 22px;
-  margin-bottom: 16px;
-  transition: .3s;
-}
-
-.task:hover {
-  border-color: #e52b3b;
-  transform: translateY(-2px);
-}
-
-.task h3 {
-  font-size: 17px;
-  margin-bottom: 15px;
-}
-
-.task a {
-  color: #ff5968;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.task label {
-  display: flex;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
   align-items: center;
-  gap: 10px;
-  margin-top: 16px;
-  color: #bbb;
+}
+
+.about-text p {
+  color: var(--gray);
   font-size: 14px;
+  line-height: 2;
+  margin-bottom: 18px;
 }
 
-.task input[type="checkbox"] {
-  accent-color: #e52b3b;
-  width: 17px;
-  height: 17px;
+.about-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
 }
 
-/* FORM FIELDS */
-
-.field {
-  margin-bottom: 20px;
+.info-card {
+  background: white;
+  border: 1px solid #eeeeee;
+  padding: 30px 25px;
+  transition: .35s ease;
 }
 
-.field label {
-  display: block;
-  margin-bottom: 10px;
-  font-weight: bold;
+.info-card:hover {
+  border-color: var(--red);
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(0,0,0,.05);
 }
 
-.field input {
-  width: 100%;
-  padding: 16px;
-  background: #111;
-  border: 1px solid #333;
-  color: white;
-  outline: none;
+.info-card svg {
+  width: 27px;
+  height: 27px;
+  color: var(--red);
+  margin-bottom: 22px;
+  transition: transform .4s ease;
 }
 
-.field input:focus {
-  border-color: #e52b3b;
+.info-card:hover svg {
+  transform: rotate(-12deg) scale(1.15);
 }
 
-.submit-btn {
-  width: 100%;
-  padding: 17px;
-  border: none;
-  background: #c91e30;
-  color: white;
-  font-weight: bold;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.submit-btn:hover {
-  background: #f13b4d;
-}
-
-/* PREMIUM FOOTER */
-
-.site-footer {
-  background: #050505;
-  border-top: 1px solid #292929;
-  padding: 65px 8% 25px;
-  text-align: center;
-}
-
-.footer-content h2 {
-  color: #e52b3b;
-  font-size: 32px;
+.info-card h3 {
+  font-size: 27px;
   font-weight: 900;
-  letter-spacing: 5px;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
-.footer-content p {
-  color: #888;
+.info-card p {
+  color: var(--gray);
   font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 30px;
-}
-
-.social-link {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 8px;
-  color: #fff;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  border: 1px solid #e52b3b;
-  padding: 15px 35px;
-  transition: .3s;
-}
-
-.social-link span {
-  color: #e52b3b;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.social-link:hover {
-  background: #e52b3b;
-  color: #fff;
-}
-
-.social-link:hover span {
-  color: #fff;
-}
-
-.footer-bottom {
-  border-top: 1px solid #222;
-  margin-top: 55px;
-  padding-top: 25px;
-  color: #666;
-  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 1px;
 }
 
-@media (max-width: 600px) {
-  .site-footer {
-    padding: 50px 6% 20px;
+/* COMMUNITY */
+
+.community {
+  text-align: center;
+}
+
+.community p {
+  max-width: 570px;
+  margin: 0 auto 30px;
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.community-icon {
+  width: 75px;
+  height: 75px;
+  border: 1px solid #eeeeee;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 30px;
+  color: var(--red);
+  transition: .4s ease;
+}
+
+.community-icon svg {
+  width: 32px;
+  height: 32px;
+  transition: transform .4s ease;
+}
+
+.community-icon:hover {
+  background: var(--red);
+  color: white;
+  transform: rotate(10deg) scale(1.08);
+}
+
+.community-icon:hover svg {
+  transform: scale(1.1);
+}
+
+/* FAQ */
+
+.faq {
+  background: var(--light);
+}
+
+.faq-container {
+  max-width: 800px;
+  margin: 40px auto 0;
+}
+
+.faq-item {
+  border-bottom: 1px solid #dddddd;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 25px 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  color: var(--black);
+}
+
+.faq-question span:last-child {
+  color: var(--red);
+  font-size: 23px;
+  transition: transform .3s ease;
+}
+
+.faq-item.active .faq-question span:last-child {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.9;
+  transition: max-height .4s ease, padding .4s ease;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 180px;
+  padding-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 55px 8%;
+  background: white;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.footer-text {
+  color: var(--gray);
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+.footer-link {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: .3s ease;
+}
+
+.footer-link:hover {
+  color: var(--black);
+}
+
+.footer-bottom {
+  border-top: 1px solid #eeeeee;
+  margin-top: 35px;
+  padding-top: 22px;
+  color: #999999;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  header {
+    padding: 0 6%;
   }
 
-  .footer-content h2 {
-    font-size: 27px;
+  .nav-links {
+    gap: 20px;
+  }
+
+  .hero {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+
+  .about-grid {
+    gap: 35px;
   }
 }
 
-/* MOBILE */
-
-@media(max-width: 700px) {
-
-  nav {
-    padding: 20px 5%;
+@media (max-width: 650px) {
+  header {
+    height: 72px;
   }
 
   .logo {
     font-size: 21px;
   }
 
-  .nav-links {
-    gap: 13px;
+  .menu-toggle {
+    display: block;
   }
 
-  .nav-links a {
-    font-size: 12px;
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    padding: 25px 7%;
+    background: white;
+    border-bottom: 1px solid #eeeeee;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-social {
+    display: none;
   }
 
   .hero {
+    min-height: auto;
+    padding: 125px 7% 55px;
+    flex-direction: column;
     align-items: flex-start;
-    padding: 150px 7% 400px;
   }
 
-  .wolf {
-    width: 95%;
-    right: -5%;
-    max-height: 48%;
+  .hero-content {
+    width: 100%;
   }
 
   .hero h1 {
-    font-size: 43px;
+    font-size: clamp(53px, 14vw, 76px);
+    letter-spacing: -4px;
   }
 
+  .hero p {
+    font-size: 13px;
+  }
+
+  .hero-art {
+    width: 100%;
+    margin-top: 30px;
+  }
+
+  .wolf {
+    max-width: 420px;
+  }
+
+  section {
+    padding: 75px 7%;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-cards {
+    gap: 10px;
+  }
+
+  .info-card {
+    padding: 23px 18px;
+  }
+
+  .info-card h3 {
+    font-size: 23px;
+  }
+
+  .community p {
+    font-size: 13px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
-/* VOIDFANG WHITE THEME */
-
-html,
-body {
-  background: #ffffff !important;
-  color: #111111;
-}
-
-h1, h2, h3, h4, p {
-  color: #111111;
-}
-
-a {
-  color: #d92336;
-}
-
-button,
-.join-btn {
-  background: #d92336;
-  color: #ffffff;
-}
-.hero {
-  background: #ffffff !important;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+<header>
+  <a href="#home" class="logo">VOID<span>FANG</span></a>
 
-<nav>
-  <div class="logo">VOIDFANG</div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
 
-  <div class="nav-links">
-  <a href="#home">HOME</a>
-  <a href="#about">ABOUT</a>
-</div>
-</nav>
+  <nav class="nav-links" id="navLinks">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#faq">FAQ</a>
+  </nav>
 
-<!-- MAIN HERO -->
+  <div class="nav-social">
+    <a class="icon-link" href="#" aria-label="X" title="X - Coming Soon">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.7L18.9 2Zm-1.1 17.9h1.7L7.2 4H5.4l12.4 15.9Z"/>
+      </svg>
+    </a>
+    <a class="icon-link" href="#" aria-label="Discord" title="Discord - Coming Soon">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19.7 5.2A18 18 0 0 0 15.3 3l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 2.2C1.5 9.4.7 13.5 1.1 17.6a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.4 0l.5.4-1.9.9 1.2 2a18 18 0 0 0 5.4-2.7c.5-4.8-.8-8.8-3.2-12.4ZM8.6 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/>
+      </svg>
+    </a>
+  </div>
+</header>
+
+<main>
 
 <section class="hero" id="home">
-
-  <div class="petals" id="petals"></div>
-
-  <div class="hero-content">
-
-    <div class="open-label">
-      WHITELIST NOW OPEN
-    </div>
+  <div class="hero-content reveal">
+    <div class="hero-label">THE PACK IS WAITING</div>
 
     <h1>
-      ENTER THE<br>
-      <span>VOIDFANG</span><br>
-      WORLD
+      ENTER THE
+      <span>VOID.</span>
     </h1>
 
     <p>
-      Enter a world shaped by the spirit of the wolf.
-      Join the VOIDFANG community and become part
-      of our NFT journey.
+      More than an NFT. A community built around identity,
+      creativity and the spirit of the pack.
+      Step into the VOIDFANG world.
     </p>
 
     <a href="whitelist.html" class="join-btn">
-  JOIN WHITELIST
-</a>
-
+      JOIN WHITELIST
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+      </svg>
+    </a>
   </div>
 
-  <img
-    class="wolf"
-    src="wolf.png"
-    alt="VOIDFANG Wolf Artwork"
-  >
-
+  <div class="hero-art reveal">
+    <img src="wolf.png" alt="VOIDFANG Wolf Artwork" class="wolf">
+  </div>
 </section>
 
-<!-- ABOUT -->
-
-
 <section class="about" id="about">
+  <div class="about-grid">
 
-  <!-- PROJECT OVERVIEW -->
-  <div class="project-overview">
+    <div class="about-text reveal">
+      <div class="section-label">DISCOVER VOIDFANG</div>
+      <h2 class="section-title">
+        BUILT FOR THE<br>
+        <span>PACK.</span>
+      </h2>
 
-    <div class="section-label">THE COLLECTION</div>
+      <p>
+        VOIDFANG is an NFT project focused on building
+        a strong community and creating a unique digital identity.
+      </p>
 
-    <h2>PROJECT OVERVIEW</h2>
+      <p>
+        Our vision goes beyond digital collectibles.
+        We aim to bring holders together through community events,
+        rewards and future opportunities.
+      </p>
 
-    <div class="stats-grid">
+      <p>
+        Join the pack and become part of the journey.
+      </p>
+    </div>
 
-      <div class="stat-card">
-        <span class="stat-number">3,333</span>
-        <span class="stat-label">TOTAL NFT SUPPLY</span>
+    <div class="about-cards reveal">
+
+      <div class="info-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/>
+          <path d="m3 7 9 5 9-5M12 12v10"/>
+        </svg>
+        <h3>3,333</h3>
+        <p>NFT SUPPLY</p>
       </div>
 
-      <div class="stat-card">
-        <span class="stat-number">ROBINHOOD</span>
-        <span class="stat-label">LAUNCHING ON CHAIN</span>
+      <div class="info-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+        </svg>
+        <h3>WEB3</h3>
+        <p>DIGITAL WORLD</p>
       </div>
 
-      <div class="stat-card">
-        <span class="stat-number">COMING SOON</span>
-        <span class="stat-label">MINT DETAILS</span>
+      <div class="info-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="10" cy="7" r="4"/>
+          <path d="M20 8v6m-3-3h6"/>
+        </svg>
+        <h3>COMMUNITY</h3>
+        <p>BUILT TOGETHER</p>
+      </div>
+
+      <div class="info-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5l-8-3Z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <h3>HOLDERS</h3>
+        <p>FUTURE BENEFITS</p>
       </div>
 
     </div>
-
   </div>
-
-  <!-- ABOUT VOIDFANG -->
-  <div class="about-content">
-
-    <div class="section-label">OUR VISION</div>
-
-    <h2>ABOUT VOIDFANG</h2>
-
-    <h3>MORE THAN AN NFT COLLECTION.</h3>
-
-    <p>
-      VOIDFANG is a community-driven NFT project
-      inspired by the strength, loyalty, and spirit
-      of the wolf.
-    </p>
-
-    <p>
-      With a limited supply of 3,333 NFTs, our vision
-      is to bring together collectors, creators, and
-      believers who share a passion for digital
-      collectibles and community culture.
-    </p>
-
-    <p>
-      Our mission goes beyond digital ownership.
-      We aim to build a strong community through
-      engaging activities, exclusive rewards,
-      community events, and future opportunities
-      for our holders.
-    </p>
-
-    <p>
-      Every member is part of the pack.
-      Every step forward is a shared journey.
-    </p>
-
-    <h3 class="about-tagline">
-      BUILT BY THE PACK. UNITED BY THE SPIRIT.
-    </h3>
-
-  </div>
-
-  <!-- FAQ -->
-  <div class="faq-section">
-
-    <div class="section-label">GOT QUESTIONS?</div>
-
-    <h2>FREQUENTLY ASKED QUESTIONS</h2>
-
-    <details class="faq-item">
-      <summary>01. What is VOIDFANG?</summary>
-      <p>
-        VOIDFANG is a community-driven NFT collection
-        inspired by the spirit of the wolf, focused on
-        building a connected community.
-      </p>
-    </details>
-
-    <details class="faq-item">
-      <summary>02. Where can I find mint details?</summary>
-      <p>
-        Official mint information, including the mint
-        date and price, will be announced through our
-        official social channels. Mint details coming soon.
-      </p>
-    </details>
-
-    <details class="faq-item">
-      <summary>03. What are the benefits of holding a VOIDFANG NFT?</summary>
-      <p>
-        Our vision includes community activities,
-        exclusive rewards, and future opportunities
-        for VOIDFANG holders. More details will be
-        announced in the future.
-      </p>
-    </details>
-
-  </div>
-
 </section>
 
-<!-- WHITELIST TASKS -->
+<section class="community reveal">
+  <div class="community-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <path d="M12 3 9 8l-6 1 4 4-1 6 6-3 6 3-1-6 4-4-6-1-3-5Z"/>
+    </svg>
+  </div>
 
+  <div class="section-label">ONE PACK. ONE VISION.</div>
+  <h2 class="section-title">
+    THE FUTURE<br>
+    IS <span>OURS.</span>
+  </h2>
 
-<footer class="site-footer">
+  <p>
+    Be part of a growing community.
+    Follow the journey and stay connected with VOIDFANG.
+  </p>
 
+  <a href="whitelist.html" class="join-btn">
+    JOIN THE PACK
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </svg>
+  </a>
+</section>
+
+<section class="faq" id="faq">
+  <div class="section-label">NEED TO KNOW</div>
+  <h2 class="section-title">
+    FREQUENTLY ASKED<br>
+    <span>QUESTIONS.</span>
+  </h2>
+
+  <div class="faq-container">
+
+    <div class="faq-item">
+      <button class="faq-question">
+        <span>What is VOIDFANG?</span>
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        VOIDFANG is a digital NFT collection with a focus on
+        community, creativity and building a unique Web3 identity.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        <span>Where can I find mint details?</span>
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Mint date, price and further details will be announced
+        through our official channels.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        <span>What are the benefits of holding VOIDFANG?</span>
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Holders may receive access to community events,
+        rewards and future holder opportunities.
+        More details will be announced later.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
   <div class="footer-content">
+    <div>
+      <a href="#home" class="logo">VOID<span>FANG</span></a>
+      <p class="footer-text">THE PACK IS BUILT TOGETHER.</p>
+    </div>
 
-    <h2>VOIDFANG</h2>
-
-    <p>
-      BUILT BY THE PACK. UNITED BY THE SPIRIT.
-    </p>
-
-    <a href="#" class="social-link" aria-label="VOIDFANG on X">
-      FOLLOW US ON X
-      <span>COMING SOON</span>
-    </a>
-
+    <a href="#" class="footer-link">X — COMING SOON</a>
   </div>
 
   <div class="footer-bottom">
-    © 2026 VOIDFANG. ALL RIGHTS RESERVED.
+    © 2027 VOIDFANG. ALL RIGHTS RESERVED.
   </div>
-
 </footer>
 
-<!-- ANIMATION AND FORM -->
-
 <script>
+// MOBILE NAVIGATION
 
-const petals = document.getElementById("petals");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
-for (let i = 0; i < 28; i++) {
-
-  const petal = document.createElement("span");
-
-  petal.className = "petal";
-
-  petal.innerHTML = `
-    <svg viewBox="0 0 100 100" aria-hidden="true">
-      <g fill="#ee9cba">
-        <ellipse cx="50" cy="27" rx="17" ry="29"/>
-        <ellipse cx="50" cy="27" rx="17" ry="29"
-          transform="rotate(72 50 50)"/>
-        <ellipse cx="50" cy="27" rx="17" ry="29"
-          transform="rotate(144 50 50)"/>
-        <ellipse cx="50" cy="27" rx="17" ry="29"
-          transform="rotate(216 50 50)"/>
-        <ellipse cx="50" cy="27" rx="17" ry="29"
-          transform="rotate(288 50 50)"/>
-        <circle cx="50" cy="50" r="9" fill="#f8c3d5"/>
-      </g>
-    </svg>
-  `;
-
-  petal.style.left = Math.random() * 100 + "%";
-
-  petal.style.animationDuration =
-    (4 + Math.random() * 5) + "s";
-
-  petal.style.animationDelay =
-    (Math.random() * 10) + "s";
-
-  petal.style.opacity =
-    (0.4 + Math.random() * 0.5);
-
-  const size = 20 + Math.random() * 25;
-
-  petal.style.width = size + "px";
-  petal.style.height = size + "px";
-
-  petals.appendChild(petal);
-
-}
-
-/* FORM STATUS */
-
-document.getElementById("wlForm")
-.addEventListener("submit", function(e) {
-
-  e.preventDefault();
-
-  document.getElementById("formStatus").textContent =
-    "Form connection will be activated in the next setup step.";
-
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
 });
 
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+  });
+});
+
+// FAQ ACCORDION
+
+document.querySelectorAll(".faq-question").forEach(button => {
+  button.addEventListener("click", () => {
+    const item = button.parentElement;
+    item.classList.toggle("active");
+  });
+});
+
+// SCROLL REVEAL
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
 </script>
 
 </body>
