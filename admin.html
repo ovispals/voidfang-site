@@ -277,7 +277,55 @@ async function loadEntries() {
   }
 }
 
-function logout() {
+function searchEntries() {
+  const keyword = document
+    .getElementById("searchInput")
+    .value.toLowerCase();
+
+  const rows = document.querySelectorAll("#entries tr");
+
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    row.style.display = text.includes(keyword) ? "" : "none";
+  });
+}
+
+function exportCSV() {
+  const rows = document.querySelectorAll("#entries tr");
+
+  const headers = [
+    "ID",
+    "X Username",
+    "Wallet Address",
+    "Follow",
+    "Like",
+    "Comment",
+    "Repost",
+    "Date"
+  ];
+
+  const csvRows = [headers.join(",")];
+
+  rows.forEach(row => {
+    const values = Array.from(row.cells).map(cell =>
+      '"' + cell.textContent.replace(/"/g, '""') + '"'
+    );
+
+    csvRows.push(values.join(","));
+  });
+
+  const csv = "\uFEFF" + csvRows.join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "VOIDFANG-whitelist.csv";
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+  function logout() {
   adminPassword = "";
 
   document.getElementById("dashboard").style.display = "none";
