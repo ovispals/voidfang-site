@@ -296,7 +296,12 @@ document.getElementById("wlForm")
     }
 
     status.textContent = "Successfully submitted! Welcome to the pack.";
-    form.reset();
+
+form.reset();
+
+form.querySelectorAll(".field, .task, .submit").forEach(element => {
+  element.style.display = "none";
+});
 
   } catch (error) {
     status.textContent = error.message || "Something went wrong. Please try again.";
