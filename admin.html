@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOIDFANG | Admin Dashboard</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 20px;
+      background: #080808;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    h1 {
+      color: #e52b3b;
+      letter-spacing: 3px;
+    }
+
+    .panel {
+      background: #141414;
+      border: 1px solid #292929;
+      padding: 25px;
+      margin-top: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      background: #080808;
+      color: white;
+      border: 1px solid #444;
+      font-size: 15px;
+    }
+
+    button {
+      padding: 13px 25px;
+      background: #d52336;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff3045;
+    }
+
+    #dashboard {
+      display: none;
+    }
+
+    #status {
+      color: #ff5263;
+      margin-top: 15px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 25px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 850px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 14px;
+      border-bottom: 1px solid #333;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      color: #ff4352;
+    }
+
+    .yes {
+      color: #39d98a;
+    }
+
+    .no {
+      color: #ff5263;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>VOIDFANG ADMIN</h1>
+  <p>Whitelist Management Dashboard</p>
+
+  <div class="panel" id="loginPanel">
+    <h2>ADMIN LOGIN</h2>
+
+    <input
+      type="password"
+      id="adminPassword"
+      placeholder="Enter admin password"
+    >
+
+    <button onclick="login()">LOGIN</button>
+
+    <p id="status"></p>
+  </div>
+
+  <div id="dashboard">
+
+    <div class="panel">
+      <h2>WHITELIST ENTRIES</h2>
+      <p id="total">Total Entries: 0</p>
+
+      <button onclick="loadEntries()">REFRESH DATA</button>
+      <button onclick="logout()">LOGOUT</button>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>X USERNAME</th>
+              <th>WALLET ADDRESS</th>
+              <th>FOLLOW</th>
+              <th>LIKE</th>
+              <th>COMMENT</th>
+              <th>REPOST</th>
+              <th>DATE</th>
+            </tr>
+          </thead>
+
+          <tbody id="entries"></tbody>
+        </table>
+      </div>
+
+      <p id="dashboardStatus"></p>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const API_URL =
+  "https://voidfang-api.ovispals34.workers.dev/api/admin/whitelist";
+
+let adminPassword = "";
+
+async function login() {
+  const password =
+    document.getElementById("adminPassword").value;
+
+  const status = document.getElementById("status");
+
+  if (!password) {
+    status.textContent = "Enter your password.";
+    return;
+  }
+
+  adminPassword = password;
+  status.textContent = "Checking password...";
+
+  const success = await loadEntries();
+
+  if (success) {
+    document.getElementById("loginPanel").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+  } else {
+    adminPassword = "";
+    document.getElementById("adminPassword").value = "";
+    status.textContent = "Login failed. Check your password.";
+  }
+}
+
+async function loadEntries() {
+  const dashboardStatus =
+    document.getElementById("dashboardStatus");
+
+  try {
+    const response = await fetch(API_URL, {
+      headers: {
+        "Authorization": "Bearer " + adminPassword
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("Request failed");
+    }
+
+    const result = await response.json();
+
+    const entries = result.entries || [];
+
+    document.getElementById("total").textContent =
+      "Total Entries: " + entries.length;
+
+    const tbody = document.getElementById("entries");
+    tbody.innerHTML = "";
+
+    entries.forEach(item => {
+      const row = document.createElement("tr");
+
+      const values = [
+        item.id,
+        item.twitter_username || "",
+        item.wallet_address || "",
+        item.follow_completed ? "YES" : "NO",
+        item.like_completed ? "YES" : "NO",
+        item.comment_completed ? "YES" : "NO",
+        item.repost_completed ? "YES" : "NO",
+        item.created_at || ""
+      ];
+
+      values.forEach((value, index) => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+
+        if (index >= 3 && index <= 6) {
+          cell.className = value === "YES" ? "yes" : "no";
+        }
+
+        row.appendChild(cell);
+      });
+
+      tbody.appendChild(row);
+    });
+
+    dashboardStatus.textContent = "Data loaded successfully.";
+    return true;
+
+  } catch (error) {
+    dashboardStatus.textContent =
+      "Unable to load data. Please try again.";
+    return false;
+  }
+}
+
+function logout() {
+  adminPassword = "";
+
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("loginPanel").style.display = "block";
+  document.getElementById("adminPassword").value = "";
+  document.getElementById("status").textContent = "";
+}
+</script>
+
+</body>
+</html>
