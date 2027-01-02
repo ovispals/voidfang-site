@@ -110,6 +110,10 @@ nav a {
   text-decoration: none;
 }
 
+.task a:hover {
+  color: #fff;
+}
+
 .task label {
   display: flex;
   gap: 10px;
@@ -140,10 +144,16 @@ nav a {
   background: #ed3448;
 }
 
+.submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 #formStatus {
   color: #ff5968;
   text-align: center;
   margin-top: 18px;
+  line-height: 1.6;
 }
 
 footer {
@@ -160,6 +170,18 @@ footer {
 
   .container {
     margin: 50px auto;
+  }
+
+  nav {
+    padding: 20px 5%;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  nav a {
+    font-size: 11px;
   }
 }
 </style>
@@ -180,57 +202,103 @@ footer {
     <p>Complete all tasks and submit your application.</p>
   </div>
 
-  <div class="task">
-  <h3>01. Follow VOIDFANG on X</h3>
-  <a href="https://x.com/voidfangart" target="_blank" rel="noopener noreferrer">
-    Follow VOIDFANG ↗
-  </a>
-  <label>
-    <input type="checkbox" name="follow_completed" required>
-    I completed this task
-  </label>
-</div>
+  <form id="wlForm">
 
-<div class="task">
-  <h3>02. Like the X Post</h3>
-  <a href="https://x.com/voidfangart/status/2139295102354760122" target="_blank" rel="noopener noreferrer">
-    Like VOIDFANG Post ↗
-  </a>
-  <label>
-    <input type="checkbox" name="like_completed" required>
-    I completed this task
-  </label>
-</div>
+    <div class="field">
+      <label for="twitter_username">X Username</label>
+      <input
+        type="text"
+        name="twitter_username"
+        id="twitter_username"
+        placeholder="@username"
+        required
+      >
+    </div>
 
-<div class="task">
-  <h3>03. Comment on the X Post</h3>
-  <a href="https://x.com/voidfangart/status/2139295102354760122" target="_blank" rel="noopener noreferrer">
-    Comment on VOIDFANG Post ↗
-  </a>
-  <label>
-    <input type="checkbox" name="comment_completed" required>
-    I completed this task
-  </label>
-</div>
+    <div class="task">
+      <h3>01. Follow VOIDFANG on X</h3>
+      <a
+        href="https://x.com/voidfangart"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Follow VOIDFANG ↗
+      </a>
+      <label>
+        <input type="checkbox" name="follow_completed" required>
+        I completed this task
+      </label>
+    </div>
 
-<div class="task">
-  <h3>04. Repost the X Post</h3>
-  <a href="https://x.com/voidfangart/status/2139295102354760122" target="_blank" rel="noopener noreferrer">
-    Repost VOIDFANG Post ↗
-  </a>
-  <label>
-    <input type="checkbox" name="repost_completed" required>
-    I completed this task
-  </label>
-</div>
+    <div class="task">
+      <h3>02. Like the X Post</h3>
+      <a
+        href="https://x.com/voidfangart/status/2139298685364392203"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Like VOIDFANG Post ↗
+      </a>
+      <label>
+        <input type="checkbox" name="like_completed" required>
+        I completed this task
+      </label>
+    </div>
 
+    <div class="task">
+      <h3>03. Comment on the X Post</h3>
+      <a
+        href="https://x.com/voidfangart/status/2139298685364392203"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Comment on VOIDFANG Post ↗
+      </a>
+      <label>
+        <input type="checkbox" name="comment_completed" required>
+        I completed this task
+      </label>
+    </div>
+
+    <div class="task">
+      <h3>04. Repost the X Post</h3>
+      <a
+        href="https://x.com/voidfangart/status/2139298685364392203"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Repost VOIDFANG Post ↗
+      </a>
+      <label>
+        <input type="checkbox" name="repost_completed" required>
+        I completed this task
+      </label>
+    </div>
+
+    <div class="field">
+      <label for="wallet_address">Wallet Address</label>
+      <input
+        type="text"
+        name="wallet_address"
+        id="wallet_address"
+        placeholder="Enter wallet address"
+        required
+      >
+    </div>
+
+    <button class="submit" type="submit">
+      SUBMIT APPLICATION
+    </button>
+
+    <p id="formStatus"></p>
+
+  </form>
 
 </main>
 
 <footer>
   © 2026 VOIDFANG. All Rights Reserved.
 </footer>
-
 
 <script>
 document.getElementById("wlForm")
@@ -268,19 +336,26 @@ document.getElementById("wlForm")
     const result = await response.json();
 
     if (!response.ok) {
-      throw new Error(result.error || "Submission failed");
+      throw new Error(
+        result.error || "Submission failed"
+      );
     }
 
-    status.textContent = "Successfully submitted! Welcome to the pack.";
+    status.textContent =
+      "Successfully submitted! Welcome to the pack.";
 
-form.reset();
+    form.reset();
 
-form.querySelectorAll(".field, .task, .submit").forEach(element => {
-  element.style.display = "none";
-});
+    form.querySelectorAll(
+      ".field, .task, .submit"
+    ).forEach(element => {
+      element.style.display = "none";
+    });
 
   } catch (error) {
-    status.textContent = error.message || "Something went wrong. Please try again.";
+    status.textContent =
+      error.message || "Something went wrong. Please try again.";
+
   } finally {
     button.disabled = false;
   }
